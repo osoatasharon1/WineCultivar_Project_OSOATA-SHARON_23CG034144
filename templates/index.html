@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wine Cultivar Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Wine Cultivar Origin Prediction</h1>
+        <form method="POST">
+            <input type="number" step="any" name="alcohol" placeholder="Alcohol" required>
+            <input type="number" step="any" name="malic_acid" placeholder="Malic Acid" required>
+            <input type="number" step="any" name="ash" placeholder="Ash" required>
+            <input type="number" step="any" name="alcalinity_of_ash" placeholder="Alcalinity of Ash" required>
+            <input type="number" step="any" name="flavanoids" placeholder="Flavanoids" required>
+            <input type="number" step="any" name="color_intensity" placeholder="Color Intensity" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <h2>{{ prediction }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
